@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "count": 9,
+  "node_version": "v18.19.1",
+  "results": [
+    {
+      "id": "Q1",
+      "desc": "Integer-cent pricing & formatting (zero floating-point drift)",
+      "pass": true,
+      "detail": "unitFen=11800 (¥118.00), formatted 305=¥3.05"
+    },
+    {
+      "id": "Q3a",
+      "desc": "SKU required/min/max option validation & addon allergen propagation",
+      "pass": true,
+      "detail": "SIG-01 empty invalid=true, SEA-02 butter allergens=dairy,shellfish,soy"
+    },
+    {
+      "id": "Q3b",
+      "desc": "Combo builder min/max validation & upgrade_delta_fen calculation",
+      "pass": true,
+      "detail": "COMBO-01 upgraded=20100 (¥201.00)"
+    },
+    {
+      "id": "Q4",
+      "desc": "Coupon excluded-category & non-fee threshold checks",
+      "pass": true,
+      "detail": "SAVE45 shortage=4000fen (tea fee ignored), DISC88 combo eligibleFoodFen=0"
+    },
+    {
+      "id": "Q5",
+      "desc": "Coupon mutual exclusion & delivery-fee waiver stacking rules",
+      "pass": true,
+      "detail": "under128: discount=2800fen (SAVE20+FREEDEL); over128: FREEDEL eligible=false"
+    },
+    {
+      "id": "Q6",
+      "desc": "findBestCouponCombo beats/equals every valid subset across diverse carts",
+      "pass": true,
+      "detail": "dine_in:SAVE45=¥315.00 | delivery:SAVE20=¥117.00 | takeout:DISC88=¥155.48 | dine_in:none=¥58.00"
+    },
+    {
+      "id": "Q7",
+      "desc": "AA equal split & by-guest split maintain exact 0-fen conservation",
+      "pass": true,
+      "detail": "AA(10001/7)=[1429,1429,1429,1429,1429,1428,1428] | byGuest sum=22568===payable=22568"
+    },
+    {
+      "id": "Q8a",
+      "desc": "Multi-table isolation, SKU merge on table transfer/merge",
+      "pass": true,
+      "detail": "merge T01->T02 merged=1, transfer T02->T05 active=T05"
+    },
+    {
+      "id": "Q8b",
+      "desc": "Idempotent checkout, strict KDS state machine & receipt/sales aggregation",
+      "pass": true,
+      "detail": "orderNo=SH-20261229-1001, duplicateBlocked=true, sigRev=13600fen, receiptItems=2"
+    }
+  ]
+}

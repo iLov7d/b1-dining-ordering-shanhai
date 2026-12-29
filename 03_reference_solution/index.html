@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>山海小馆 · 多桌扫码与套餐规格点餐系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/brand_mark.svg" alt="山海小馆" class="brand-mark" width="36" height="36" />
+      <div class="brand-text">
+        <h1>山海小馆 <span class="brand-sub">· 多桌扫码点餐</span></h1>
+        <p class="brand-meta">青屿湾旗舰店（演示环境 · 零外链 · 整数分核算）</p>
+      </div>
+    </div>
+
+    <div class="search-wrap" role="search">
+      <span class="search-icon" id="searchIcon"></span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="搜索菜名、拼音首字母或食材… (/)"
+        aria-label="搜索菜品"
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btnTableSwitcher" class="btn btn-soft" aria-haspopup="dialog">
+        桌台：<strong id="activeTableBadge">T03</strong> · <span id="activeGuestBadge">2人</span>
+      </button>
+      <button type="button" id="btnTransfer" class="btn btn-outline" aria-haspopup="dialog">转台 / 合台</button>
+      <button type="button" id="btnOrders" class="btn btn-outline" aria-haspopup="dialog">
+        后厨 / 订单 <span class="pill-count" id="orderCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-cats" id="mobileCats" aria-label="移动端分类导航"></nav>
+
+  <main class="workspace">
+    <!-- Left Rail: Categories & Allergen Safety -->
+    <aside class="rail" aria-label="分类与过敏原过滤">
+      <div class="rail-section">
+        <h2 class="rail-title">菜品分类</h2>
+        <div id="categoryList" class="category-list" role="tablist" aria-orientation="vertical"></div>
+      </div>
+
+      <div class="rail-section rail-divider">
+        <div class="rail-title-row">
+          <h2 class="rail-title">过敏原排斥</h2>
+          <button type="button" id="btnClearAllergens" class="link-btn">清空</button>
+        </div>
+        <div class="allergen-mode-toggle" role="group" aria-label="过敏原过滤模式">
+          <button type="button" data-amode="warn" class="seg-btn active" id="amodeWarn">仅警示</button>
+          <button type="button" data-amode="hide" class="seg-btn" id="amodeHide">安全隐藏</button>
+        </div>
+        <div id="allergenFilters" class="allergen-list"></div>
+      </div>
+
+      <div class="rail-section rail-divider rail-shortcuts">
+        <h2 class="rail-title">快捷键</h2>
+        <p><kbd>/</kbd> 搜索菜品</p>
+        <p><kbd>Alt+C</kbd> 聚焦购物车</p>
+        <p><kbd>Esc</kbd> 关闭弹窗/抽屉</p>
+      </div>
+    </aside>
+
+    <!-- Center: Filter bar & Dish grid -->
+    <section class="menu-area" aria-label="菜单列表">
+      <div class="filter-bar">
+        <div class="chip-group" id="tagChips" role="group" aria-label="标签筛选"></div>
+        <div class="filter-right">
+          <select id="spiceFilter" aria-label="辣度筛选">
+            <option value="all">全部辣度</option>
+            <option value="0">不辣</option>
+            <option value="1">微辣</option>
+            <option value="2">香辣/藤椒</option>
+          </select>
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="default">推荐排序</option>
+            <option value="price_asc">价格从低到高</option>
+            <option value="price_desc">价格从高到低</option>
+          </select>
+          <label class="toggle-inline">
+            <input type="checkbox" id="chkHideSoldOut" /> 隐藏售罄
+          </label>
+        </div>
+      </div>
+
+      <div class="menu-heading-row">
+        <h2 id="currentCategoryTitle">超值套餐</h2>
+        <span id="resultCount" class="muted"></span>
+      </div>
+
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Right Panel: Persistent Cart & Checkout -->
+    <aside class="cart-panel" id="cartPanel" tabindex="-1" aria-label="当前桌台购物车与结算">
+      <div class="cart-header">
+        <div>
+          <h2 id="cartTitle">T03 购物车</h2>
+          <p class="muted" id="cartSubMeta">堂食 · 靠窗 · 4座</p>
+        </div>
+        <button type="button" id="btnCloseDrawer" class="icon-btn drawer-close" aria-label="关闭购物车抽屉">×</button>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="用餐模式">
+        <button type="button" class="mode-tab active" data-mode="dine_in">堂食</button>
+        <button type="button" class="mode-tab" data-mode="takeout">自取</button>
+        <button type="button" class="mode-tab" data-mode="delivery">外卖</button>
+      </div>
+
+      <div class="guest-row" id="guestRow">
+        <span>用餐人数</span>
+        <div class="stepper">
+          <button type="button" id="btnGuestDec" aria-label="减少人数">−</button>
+          <strong id="guestCountVal">2</strong>
+          <button type="button" id="btnGuestInc" aria-label="增加人数">+</button>
+        </div>
+        <label class="toggle-inline small" id="waiveTeaWrap">
+          <input type="checkbox" id="chkWaiveTea" /> 免茶位费
+        </label>
+      </div>
+
+      <div id="thresholdHintBox" class="threshold-box" hidden></div>
+
+      <div class="cart-scroll">
+        <div id="cartAllergenBanner" class="warn-banner" hidden></div>
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="coupon-section">
+          <div class="coupon-head">
+            <h3>优惠券与最优推荐</h3>
+            <button type="button" id="btnBestCoupon" class="btn-chip-primary">一键最优用券</button>
+          </div>
+          <div id="couponList" class="coupon-list"></div>
+          <div id="couponConflictMsg" class="conflict-msg" hidden></div>
+        </div>
+
+        <label class="order-note-label">
+          整单备注
+          <input type="text" id="orderNoteInput" maxlength="80" placeholder="例如：少油少盐、先上点心…" />
+        </label>
+      </div>
+
+      <div class="cart-footer">
+        <dl class="fee-summary" id="feeSummary"></dl>
+        <div class="payable-row">
+          <span>预计实付</span>
+          <strong id="payableAmount" class="payable-num">¥0.00</strong>
+        </div>
+        <div class="cart-actions">
+          <button type="button" id="btnSplitBill" class="btn btn-outline">AA / 分人</button>
+          <button type="button" id="btnClearCart" class="btn btn-ghost">清空</button>
+          <button type="button" id="btnSubmitOrder" class="btn btn-primary">提交下单</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Floating Bar -->
+  <div class="mobile-bar" id="mobileBar">
+    <button type="button" id="btnOpenDrawer" class="mobile-bar-btn">
+      <span><strong id="mobileCartCount">0</strong> 件 · <strong id="mobilePayable">¥0.00</strong></span>
+      <span class="mobile-cta">查看购物车</span>
+    </button>
+  </div>
+
+  <!-- Backdrop for Drawer & Modal -->
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <!-- Reusable Accessible Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-head">
+      <h2 id="modalTitle">弹窗</h2>
+      <button type="button" id="btnModalClose" class="icon-btn" aria-label="关闭弹窗">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+    <div id="modalFoot" class="modal-foot"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>

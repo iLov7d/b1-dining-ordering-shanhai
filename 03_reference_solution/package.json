@@ -1,0 +1,7 @@
+{
+  "name": "shanhai-dining-ordering-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency ES6 reference solution for 山海小馆 multi-table QR dining ordering"
+}

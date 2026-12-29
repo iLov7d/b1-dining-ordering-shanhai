@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="山海小馆多桌扫码点餐三栏与移动端线框原型">
+  <defs>
+    <style>
+      .bg { fill: #F6F1E7; }
+      .panel { fill: #FFFDF8; stroke: #C8B9A1; stroke-width: 1.5; rx: 10; }
+      .rail { fill: #1E302B; }
+      .accent { fill: #B8472A; }
+      .accent-soft { fill: #F6E3DD; stroke: #B8472A; stroke-width: 1; }
+      .chip { fill: #ECE5D7; stroke: #C8B9A1; stroke-width: 1; }
+      .card { fill: #FFFFFF; stroke: #DDD2BF; stroke-width: 1.2; }
+      .title { font-family: sans-serif; font-size: 16px; font-weight: 700; fill: #1F2623; }
+      .label { font-family: sans-serif; font-size: 12px; fill: #54605B; }
+      .label-light { font-family: sans-serif; font-size: 12px; fill: #F6F1E7; }
+      .mono { font-family: monospace; font-size: 11px; fill: #7A857F; }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="720"/>
+
+  <!-- Top header wireframe -->
+  <rect class="panel" x="16" y="14" width="1248" height="58" rx="10"/>
+  <rect class="accent" x="30" y="27" width="32" height="32" rx="6"/>
+  <text class="label-light" x="39" y="47" font-weight="700">山</text>
+  <text class="title" x="72" y="41">山海小馆 · 多桌扫码点餐系统（1280×720 桌面线框）</text>
+  <text class="mono" x="72" y="57">T01-T12 堂食 / 自取 / 外卖 · 零外链 · 整数分核算</text>
+  <rect class="chip" x="560" y="27" width="210" height="30" rx="15"/>
+  <text class="label" x="576" y="46">🔍 搜索菜名/拼音 (/)</text>
+  <rect class="accent-soft" x="786" y="27" width="120" height="30" rx="6"/>
+  <text class="label" x="802" y="46" fill="#B8472A">桌台：T03 · 4人</text>
+  <rect class="chip" x="918" y="27" width="90" height="30" rx="6"/>
+  <text class="label" x="932" y="46">转台/合台</text>
+  <rect class="chip" x="1020" y="27" width="106" height="30" rx="6"/>
+  <text class="label" x="1036" y="46">后厨/订单(0)</text>
+  <rect class="accent" x="1138" y="27" width="110" height="30" rx="6"/>
+  <text class="label-light" x="1152" y="46">最优用券 · 结算</text>
+
+  <!-- Left Category Rail -->
+  <rect class="rail" x="16" y="88" width="168" height="462" rx="10"/>
+  <text class="label-light" x="34" y="118" font-weight="700">菜品分类</text>
+  <rect class="accent" x="28" y="134" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="158">超值套餐 (4)</text>
+  <rect fill="#2A403A" x="28" y="182" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="206">招牌主菜 (5)</text>
+  <rect fill="#2A403A" x="28" y="230" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="254">时令海味 (5)</text>
+  <rect fill="#2A403A" x="28" y="278" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="302">手工点心 (5)</text>
+  <rect fill="#2A403A" x="28" y="326" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="350">粉面主食 (4)</text>
+  <rect fill="#2A403A" x="28" y="374" width="144" height="38" rx="8"/>
+  <text class="label-light" x="44" y="398">特调饮品 (4)</text>
+  <line x1="28" y1="432" x2="172" y2="432" stroke="#3F5B53"/>
+  <text class="label-light" x="34" y="458">过敏原排斥过滤</text>
+  <text class="mono" x="34" y="480" fill="#B8C7C1">[ ] 甲壳  [ ] 鱼类</text>
+  <text class="mono" x="34" y="500" fill="#B8C7C1">[ ] 花生  [ ] 麸质</text>
+  <text class="mono" x="34" y="520" fill="#B8C7C1">[ ] 大豆  [ ] 乳品</text>
+
+  <!-- Center Menu Grid -->
+  <rect class="panel" x="198" y="88" width="698" height="462" rx="10"/>
+  <rect class="chip" x="216" y="104" width="70" height="24" rx="12"/>
+  <text class="label" x="231" y="120">全部</text>
+  <rect class="chip" x="294" y="104" width="70" height="24" rx="12"/>
+  <text class="label" x="309" y="120">招牌</text>
+  <rect class="chip" x="372" y="104" width="78" height="24" rx="12"/>
+  <text class="label" x="387" y="120">素食友好</text>
+  <rect class="chip" x="458" y="104" width="78" height="24" rx="12"/>
+  <text class="label" x="473" y="120">隐藏售罄</text>
+  <text class="mono" x="742" y="120">排序：推荐 / 价格</text>
+
+  <!-- 2x2 Card Grid representation -->
+  <g transform="translate(216,142)">
+    <rect class="card" x="0" y="0" width="322" height="184" rx="10"/>
+    <rect fill="#F0E4D2" x="10" y="10" width="120" height="104" rx="8"/>
+    <text class="mono" x="38" y="66">原创 SVG 插画</text>
+    <text class="title" x="142" y="34">陈皮花雕红烧肉</text>
+    <text class="label" x="142" y="58">慢火两小时 · 过敏原：大豆/麸质</text>
+    <text class="title" x="142" y="102" fill="#B8472A">¥68.00 起</text>
+    <rect class="accent" x="228" y="138" width="82" height="32" rx="16"/>
+    <text class="label-light" x="243" y="158">选规格</text>
+    <text class="mono" x="14" y="158">含份量必选 + 加料多选</text>
+  </g>
+  <g transform="translate(556,142)">
+    <rect class="card" x="0" y="0" width="322" height="184" rx="10"/>
+    <rect fill="#E1ECE8" x="10" y="10" width="120" height="104" rx="8"/>
+    <text class="mono" x="38" y="66">原创 SVG 插画</text>
+    <text class="title" x="142" y="34">双人山海尝鲜套餐</text>
+    <text class="label" x="142" y="58">3 槽位动态加价 · 立省 ¥38</text>
+    <text class="title" x="142" y="102" fill="#B8472A">¥168.00 起</text>
+    <rect class="accent" x="228" y="138" width="82" height="32" rx="16"/>
+    <text class="label-light" x="243" y="158">搭配套餐</text>
+    <text class="mono" x="14" y="158">min/max 约束校验</text>
+  </g>
+  <g transform="translate(216,342)">
+    <rect class="card" x="0" y="0" width="322" height="184" rx="10"/>
+    <rect fill="#E7ECF2" x="10" y="10" width="120" height="104" rx="8"/>
+    <text class="mono" x="38" y="66">原创 SVG 插画</text>
+    <text class="title" x="142" y="34">蒜蓉粉丝蒸活鲍鱼</text>
+    <text class="label" x="142" y="58">4/6/8只 · 过敏原警示</text>
+    <text class="title" x="142" y="102" fill="#B8472A">¥98.00 起</text>
+    <rect class="accent" x="228" y="138" width="82" height="32" rx="16"/>
+    <text class="label-light" x="243" y="158">选规格</text>
+  </g>
+  <g transform="translate(556,342)">
+    <rect class="card" x="0" y="0" width="322" height="184" rx="10"/>
+    <rect fill="#F4EFE6" x="10" y="10" width="120" height="104" rx="8"/>
+    <text class="mono" x="38" y="66">已售罄遮罩</text>
+    <text class="title" x="142" y="34">避风塘香辣面包蟹</text>
+    <text class="label" x="142" y="58">当季海味 · 售罄不可加购</text>
+    <text class="title" x="142" y="102" fill="#7A857F">¥168.00</text>
+    <rect class="chip" x="228" y="138" width="82" height="32" rx="16"/>
+    <text class="label" x="250" y="158">售罄</text>
+  </g>
+
+  <!-- Right Cart & Checkout Panel -->
+  <rect class="panel" x="910" y="88" width="354" height="462" rx="10"/>
+  <text class="title" x="928" y="118">当前桌台 · T03 (堂食)</text>
+  <rect class="chip" x="928" y="132" width="102" height="26" rx="6"/><text class="label" x="955" y="149">堂食</text>
+  <rect class="chip" x="1036" y="132" width="102" height="26" rx="6"/><text class="label" x="1064" y="149">自取</text>
+  <rect class="chip" x="1144" y="132" width="102" height="26" rx="6"/><text class="label" x="1172" y="149">外卖</text>
+  <rect class="accent-soft" x="928" y="168" width="318" height="32" rx="6"/>
+  <text class="label" x="940" y="188" fill="#B8472A">距满 ¥240 减 ¥45 进度条（整数分计算）</text>
+  <line x1="928" y1="214" x2="1246" y2="214" stroke="#E4DAC9"/>
+  <text class="label" x="928" y="242">• 菜品条目（SKU签名合并 + 食客标签 + +/-）</text>
+  <text class="label" x="928" y="272">• 套餐槽位明细 &amp; 过敏原二次风险徽标</text>
+  <text class="label" x="928" y="302">• 优惠券勾选 + 一键最优组合推荐</text>
+  <line x1="928" y1="366" x2="1246" y2="366" stroke="#E4DAC9"/>
+  <text class="label" x="928" y="392">菜品总额 / 茶位费 / 打包费 / 配送费 / 优惠</text>
+  <text class="title" x="928" y="426" fill="#B8472A">实付金额：¥XX.XX</text>
+  <rect class="chip" x="928" y="446" width="150" height="36" rx="8"/>
+  <text class="label" x="960" y="469">AA / 按人分摊</text>
+  <rect class="accent" x="1090" y="446" width="156" height="36" rx="8"/>
+  <text class="label-light" x="1122" y="469">幂等下单出票</text>
+  <text class="mono" x="928" y="514">∑各人分摊 === 实付金额（0分误差守恒）</text>
+
+  <!-- Bottom strip: Mobile + KDS/Analytics wireframe -->
+  <rect class="panel" x="16" y="566" width="612" height="140" rx="10"/>
+  <text class="title" x="34" y="594">移动端响应式视图（390×844）</text>
+  <text class="label" x="34" y="618">顶部横向分类胶囊条 → 紧凑菜品流 → 底部悬浮结算栏（点开滑出式购物车抽屉）</text>
+  <rect class="chip" x="34" y="636" width="576" height="44" rx="22"/>
+  <text class="label" x="56" y="663">🛒 3 件 · 实付 ¥168.00 | 查看购物车抽屉 / 一键最优券</text>
+
+  <rect class="panel" x="646" y="566" width="618" height="140" rx="10"/>
+  <text class="title" x="664" y="594">后厨出票（KDS）与订单状态机</text>
+  <text class="label" x="664" y="618">状态流转：草稿 → 已下单 → 后厨制作 → 已出餐 → 已结账（支持撤单与打印小票）</text>
+  <text class="mono" x="664" y="652">同时含：品类销售额 SVG 柱状迷你统计图 + UTF-8 JSON 收据导出 + / / Esc / Alt+C 快捷键</text>
+</svg>

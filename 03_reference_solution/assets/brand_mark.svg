@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="山海小馆印章标志">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#B8472A"/>
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#F6F1E7" stroke-width="1.8" stroke-opacity="0.72"/>
+  <path d="M16 40 Q24 24 32 34 Q40 20 48 40" fill="none" stroke="#F6F1E7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 45 Q23 41 32 45 T50 45" fill="none" stroke="#F6F1E7" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="19" r="3.4" fill="#F2CF88"/>
+</svg>

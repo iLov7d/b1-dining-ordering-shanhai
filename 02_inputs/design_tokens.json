@@ -1,0 +1,43 @@
+{
+  "brand": "山海小馆 · Coastal Chinese Bistro",
+  "version": "1.0.0",
+  "palette": {
+    "bg_canvas": "#F6F1E7",
+    "bg_surface": "#FFFDF8",
+    "bg_elevated": "#FFFFFF",
+    "bg_rail": "#1E302B",
+    "text_primary": "#1F2623",
+    "text_secondary": "#54605B",
+    "text_muted": "#7A857F",
+    "brand_primary": "#B8472A",
+    "brand_primary_hover": "#96361D",
+    "brand_accent": "#2E6F65",
+    "brand_gold": "#C5933A",
+    "danger": "#B42318",
+    "danger_bg": "#FEF3F2",
+    "success": "#1E6B45",
+    "success_bg": "#ECFDF3",
+    "warning": "#9A6700",
+    "warning_bg": "#FFFBEB",
+    "border_subtle": "#E4DAC9",
+    "border_strong": "#C8B9A1"
+  },
+  "typography": {
+    "font_sans": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Noto Sans CJK SC\", system-ui, -apple-system, sans-serif",
+    "font_serif": "\"Songti SC\", \"STSong\", \"Noto Serif CJK SC\", Georgia, serif",
+    "font_mono": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
+  },
+  "radii": {
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "pill": "999px"
+  },
+  "breakpoints": {
+    "mobile_max_px": 768,
+    "tablet_max_px": 1120,
+    "desktop_target_px": 1280,
+    "wide_target_px": 1920
+  },
+  "contrast_notes": "Primary text #1F2623 on #FFFDF8 achieves >14:1 WCAG AAA contrast; #FFFFFF on #B8472A achieves >5.1:1 WCAG AA contrast."
+}
