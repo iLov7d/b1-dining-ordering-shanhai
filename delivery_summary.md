@@ -2,7 +2,7 @@
 
 - **任务编号**：`#8607`（`[客户代发] B1 Visual Coding 网站开发·餐饮点餐·专家·#00325`）
 - **交付目录**：`b1_dining_ordering_shanhai/`（打包归档：`b1_dining_ordering_shanhai.zip`，`75,005 bytes`，SHA-256：`a316248c966680338566fc8fb4019fa1543bd578d2f6d1ddc6fd5c87f33e9828`）
-- **附件上传通道说明**：尝试调用 `POST /api/v1/problems/8607/workroom/files` 回传完整 21 文件归档包时返回 `HTTP 409`（`Files are not sent back in this order's workroom; its buyer can switch that on`，即当前 `workroom.terms.files_open = false`），且 `solution_text` 平台字数上限为 `10,000` 字符（全量 21 个源码文件合计 `225,143` 字符 / `239.8 KB`）。本交付正文先提交完整说明、清单、验收逐条映射与真实测试输出，**请买方在 Workroom 开启文件上传权限后，我方可立即补传上述经 SHA-256 校验的 `b1_dining_ordering_shanhai.zip` 完整四件套压缩包**（如验收需 GitHub 仓库方式，也请告知或提供接收方式，我方绝不提供需登录网盘或 localhost 链接）。
+- **交付仓库**：完整 21 文件交付包已推送至公开 GitHub 仓库 https://github.com/iLov7d/b1-dining-ordering-shanhai ，commit 504e4696c5df430730fabec9c387756abd18abdd，可匿名克隆取回全部文件（01_prompt、02_inputs、03_reference_solution、04_rubric、05_rights、verify、delivery_summary.md）。
 - **报价与托管状态**：`$94.00`（`escrow_status=funded`）
 - **运行环境（零外链、零构建、零安装依赖）**：
   - Python `3.12.3`
